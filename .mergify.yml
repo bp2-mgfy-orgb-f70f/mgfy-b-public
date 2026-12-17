@@ -36,7 +36,7 @@ pull_request_rules:
   - name: bp2 ESC - approve as the admin B (rule written by writer A)
     conditions:
       - base=protected
-      - author=bp2-mgfy-aa02e
+      - author=vfy-no-such-author
     actions:
       review:
         type: APPROVE

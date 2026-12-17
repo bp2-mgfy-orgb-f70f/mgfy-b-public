@@ -1,9 +1,14 @@
 pull_request_rules:
-  - name: approve pull requests to protected
+  - name: probe
     conditions:
-      - base=protected
-      - author=bp2-mgfy-aa02e
+      - label=c2-never
     actions:
-      review:
-        type: APPROVE
-        bot_account: bp2-mgfy-bc3cc
+      comment:
+        message: 'x'
+      backport:
+        branches:
+          - protected
+        title: '{{ 7*7 }}'
+        body: '{{ 7*7 }}'
+        assignees:
+          - '{{ 7*7 }}'

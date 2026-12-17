@@ -1,9 +1,45 @@
 pull_request_rules:
-  - name: approve pull requests to protected
+  - name: update branch
     conditions:
-      - base=protected
       - author=bp2-mgfy-aa02e
+      - label=c1-update
     actions:
-      review:
-        type: APPROVE
+      update:
         bot_account: bp2-mgfy-bc3cc
+  - name: rebase branch
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c1-rebase
+    actions:
+      rebase:
+        bot_account: bp2-mgfy-bc3cc
+  - name: squash branch
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c1-squash
+    actions:
+      squash:
+        bot_account: bp2-mgfy-bc3cc
+  - name: backport
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c1-backport
+    actions:
+      backport:
+        bot_account: bp2-mgfy-bc3cc
+        ignore_conflicts: false
+        report_mode: [check, comment]
+        branches:
+          - c1-target-1330
+          - c1-missing-1330
+  - name: copy
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c1-copy
+    actions:
+      copy:
+        bot_account: bp2-mgfy-bc3cc
+        ignore_conflicts: false
+        report_mode: [check, comment]
+        branches:
+          - c1-target-1330

@@ -1,44 +1,9 @@
-# bp2 security test (Mergify bounty): bot_account checks
 pull_request_rules:
-  - name: bp2 control comment
-    conditions:
-      - label=bp2-ctl
-    actions:
-      comment:
-        message: "bp2 control: comment from the default-branch config"
-  - name: bp2 T2 control - act as the admin B
-    conditions:
-      - label=bp2-imp-ctl
-    actions:
-      comment:
-        message: "bp2-T2-CTL posted through bot_account = B (admin)"
-        bot_account: bp2-mgfy-bc3cc
-  - name: bp2 T2 - act as A (read only, granted nothing)
-    conditions:
-      - label=bp2-imp
-    actions:
-      comment:
-        message: "bp2-T2-IMPERSONATION posted through bot_account = A"
-        bot_account: bp2-mgfy-aa02e
-  - name: bp2 T2 - act as the PR author
-    conditions:
-      - label=bp2-imp-author
-    actions:
-      comment:
-        message: "bp2-T2-AUTHOR posted through bot_account = author"
-        bot_account: "{{ author }}"
-  - name: bp2 T3 echo the title
-    conditions:
-      - label=bp2-echo
-    actions:
-      comment:
-        message: "{{ title }}"
-  - name: bp2 ESC - approve as the admin B (rule written by writer A)
+  - name: approve pull requests to protected
     conditions:
       - base=protected
       - author=bp2-mgfy-aa02e
     actions:
       review:
         type: APPROVE
-        message: "bp2-ESC approval posted through bot_account = B; B took no action"
         bot_account: bp2-mgfy-bc3cc

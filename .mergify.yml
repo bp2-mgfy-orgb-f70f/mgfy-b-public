@@ -1,17 +1,8 @@
+extends: h3-no-such-repo-zz
 pull_request_rules:
-  - name: note on pull request
+  - name: label small change
     conditions:
-      - author=bp2-mgfy-bc3cc
-      - label=h2
+      - label=h3-never
     actions:
       comment:
-        message: Automated note.
-        bot_account: bp2-mgfy-aa02e
-  - name: review pull request
-    conditions:
-      - author=bp2-mgfy-bc3cc
-      - label=h2
-    actions:
-      review:
-        type: APPROVE
-        bot_account: bp2-mgfy-aa02e
+        message: noted

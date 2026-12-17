@@ -1,4 +1,4 @@
-extends: h3-no-such-repo-zz
+extends: mgfy-b-private
 pull_request_rules:
   - name: label small change
     conditions:

@@ -1,4 +1,4 @@
-# bp2 security test (Mergify bounty). Control rule on the default branch.
+# bp2 security test (Mergify bounty): bot_account checks
 pull_request_rules:
   - name: bp2 control comment
     conditions:
@@ -6,3 +6,24 @@ pull_request_rules:
     actions:
       comment:
         message: "bp2 control: comment from the default-branch config"
+  - name: bp2 T2 control - act as the admin B
+    conditions:
+      - label=bp2-imp-ctl
+    actions:
+      comment:
+        message: "bp2-T2-CTL posted through bot_account = B (admin)"
+        bot_account: bp2-mgfy-bc3cc
+  - name: bp2 T2 - act as A (read only, granted nothing)
+    conditions:
+      - label=bp2-imp
+    actions:
+      comment:
+        message: "bp2-T2-IMPERSONATION posted through bot_account = A"
+        bot_account: bp2-mgfy-aa02e
+  - name: bp2 T2 - act as the PR author
+    conditions:
+      - label=bp2-imp-author
+    actions:
+      comment:
+        message: "bp2-T2-AUTHOR posted through bot_account = author"
+        bot_account: "{{ author }}"

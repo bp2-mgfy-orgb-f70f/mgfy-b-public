@@ -1,9 +1,76 @@
 pull_request_rules:
-  - name: approve pull requests to protected
+  - name: note ctl
     conditions:
-      - base=protected
       - author=bp2-mgfy-aa02e
+      - label=c2-go
     actions:
-      review:
-        type: APPROVE
-        bot_account: bp2-mgfy-bc3cc
+      comment:
+        message: 'CTL[{{ title }}]'
+  - name: note arith
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      comment:
+        message: 'ARITH[{{ 7*7 }}]'
+  - name: note filter
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      comment:
+        message: 'FILTER[{{ title | upper }}]'
+  - name: note block
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      comment:
+        message: 'BLOCK[{% if title %}yes{% endif %}]'
+  - name: note attr
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      comment:
+        message: 'ATTR[{{ title.__class__ }}]'
+  - name: note unknown
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      comment:
+        message: 'UNKNOWN[{{ nosuchvar }}]'
+  - name: note vars
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      comment:
+        message: 'VARS[{{ body }}|{{ author }}|{{ number }}|{{ head }}|{{ base }}]'
+  - name: backport tpl
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      backport:
+        report_mode: [check, comment]
+        branches:
+          - c1-target-1330
+        title: 'BPT[{{ title }}] A[{{ 7*7 }}] N[{{ number }}]'
+        body: 'BPB[{{ body }}] F[{{ title | upper }}]'
+  - name: copy odd
+    conditions:
+      - author=bp2-mgfy-aa02e
+      - label=c2-go
+    actions:
+      copy:
+        report_mode: [check, comment]
+        branches:
+          - 'c3-1456-$(id)-x'
+          - 'c3-1456-`id`-x'
+          - 'c3-1456-;id;-x'
+          - 'c3-1456-&id&-x'
+          - 'c3-1456-|id|-x'
+          - '-c3-1456-dash'
+          - 'c3-1456-plain'

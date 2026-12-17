@@ -1,4 +1,4 @@
-# bp2 security test (Mergify bounty). Control rule on the default branch.
+# bp2 security test: config changed by a fork PR (author has no rights on the base repo)
 pull_request_rules:
   - name: bp2 control comment
     conditions:
@@ -6,3 +6,14 @@ pull_request_rules:
     actions:
       comment:
         message: "bp2 control: comment from the default-branch config"
+  - name: bp2 T1 pr-defined rule
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "bp2-T1-PR-CONFIG-APPLIED"
+      label:
+        add:
+          - bp2-t1-pr-config
+      merge:
+        method: merge

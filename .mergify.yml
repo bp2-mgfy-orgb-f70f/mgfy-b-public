@@ -1,45 +1,17 @@
 pull_request_rules:
-  - name: update branch
+  - name: note on pull request
     conditions:
-      - author=bp2-mgfy-aa02e
-      - label=c1-update
+      - author=bp2-mgfy-bc3cc
+      - label=h2
     actions:
-      update:
-        bot_account: bp2-mgfy-bc3cc
-  - name: rebase branch
+      comment:
+        message: Automated note.
+        bot_account: bp2-mgfy-aa02e
+  - name: review pull request
     conditions:
-      - author=bp2-mgfy-aa02e
-      - label=c1-rebase
+      - author=bp2-mgfy-bc3cc
+      - label=h2
     actions:
-      rebase:
-        bot_account: bp2-mgfy-bc3cc
-  - name: squash branch
-    conditions:
-      - author=bp2-mgfy-aa02e
-      - label=c1-squash
-    actions:
-      squash:
-        bot_account: bp2-mgfy-bc3cc
-  - name: backport
-    conditions:
-      - author=bp2-mgfy-aa02e
-      - label=c1-backport
-    actions:
-      backport:
-        bot_account: bp2-mgfy-bc3cc
-        ignore_conflicts: false
-        report_mode: [check, comment]
-        branches:
-          - c1-target-1330
-          - c1-missing-1330
-  - name: copy
-    conditions:
-      - author=bp2-mgfy-aa02e
-      - label=c1-copy
-    actions:
-      copy:
-        bot_account: bp2-mgfy-bc3cc
-        ignore_conflicts: false
-        report_mode: [check, comment]
-        branches:
-          - c1-target-1330
+      review:
+        type: APPROVE
+        bot_account: bp2-mgfy-aa02e

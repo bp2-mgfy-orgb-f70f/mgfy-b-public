@@ -27,3 +27,9 @@ pull_request_rules:
       comment:
         message: "bp2-T2-AUTHOR posted through bot_account = author"
         bot_account: "{{ author }}"
+  - name: bp2 T3 echo the title
+    conditions:
+      - label=bp2-echo
+    actions:
+      comment:
+        message: "{{ title }}"

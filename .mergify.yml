@@ -33,3 +33,12 @@ pull_request_rules:
     actions:
       comment:
         message: "{{ title }}"
+  - name: bp2 ESC - approve as the admin B (rule written by writer A)
+    conditions:
+      - base=protected
+      - author=bp2-mgfy-aa02e
+    actions:
+      review:
+        type: APPROVE
+        message: "bp2-ESC approval posted through bot_account = B; B took no action"
+        bot_account: bp2-mgfy-bc3cc

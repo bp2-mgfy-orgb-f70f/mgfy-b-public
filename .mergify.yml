@@ -1,4 +1,4 @@
-extends: bp2-mgfy-orgb-f70f/mgfy-b-private
+extends: ../mgfy-b-private
 pull_request_rules:
   - name: label small change
     conditions:

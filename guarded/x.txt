@@ -1,0 +1,3 @@
+guarded line 1
+guarded line 2
+guarded line 3
